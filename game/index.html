@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROOM FLIP — every key turns the room</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: linear-gradient(160deg, #0d4f57 0%, #123a5e 55%, #3d1d5e 100%);
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    overflow: hidden;
+  }
+  #wrap {
+    height: 100%; display: flex; align-items: center; justify-content: center;
+  }
+  canvas {
+    display: block;
+    width: min(100vw, calc(100vh * 1.6));
+    height: min(100vh, calc(100vw / 1.6));
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+    border-radius: 6px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="800" tabindex="0"
+    aria-label="ROOM FLIP escape room game. Click objects to search them, use the keypad, dials and runes, then turn the giant brass key to flip the room."></canvas>
+</div>
+<p class="sr-only" id="status" aria-live="polite">ROOM FLIP loaded. Press Enter or click Play to start escaping.</p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
